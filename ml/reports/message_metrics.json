@@ -1,0 +1,355 @@
+{
+  "dataset": {
+    "name": "Scam Shield v2 (CC-BY-4.0) + UCI SMS Spam Collection (external test)",
+    "train": 44130,
+    "validation": 2126,
+    "test": 2126,
+    "train_label_counts": {
+      "scam": 21540,
+      "safe": 18343,
+      "spam": 4247
+    },
+    "test_label_counts": {
+      "scam": 1146,
+      "safe": 740,
+      "spam": 240
+    }
+  },
+  "model_comparison_validation": [
+    {
+      "features": "words(1-2gram)",
+      "model": "Naive Bayes",
+      "accuracy": 0.889934148635936,
+      "macro_f1": 0.863199768779101,
+      "scam_recall": 0.8979947689625108,
+      "scam_precision": 0.9414990859232175
+    },
+    {
+      "features": "words(1-2gram)",
+      "model": "Linear SVM",
+      "accuracy": 0.916274694261524,
+      "macro_f1": 0.8963050965170153,
+      "scam_recall": 0.9354838709677419,
+      "scam_precision": 0.9387576552930884
+    },
+    {
+      "features": "words(1-2gram)",
+      "model": "Logistic Regression",
+      "accuracy": 0.9111006585136406,
+      "macro_f1": 0.8931507521816537,
+      "scam_recall": 0.9145597210113339,
+      "scam_precision": 0.9467509025270758
+    },
+    {
+      "features": "words+chars(3-5)",
+      "model": "Naive Bayes",
+      "accuracy": 0.8697083725305739,
+      "macro_f1": 0.8226936285306922,
+      "scam_recall": 0.8892763731473409,
+      "scam_precision": 0.9383624655013799
+    },
+    {
+      "features": "words+chars(3-5)",
+      "model": "Linear SVM",
+      "accuracy": 0.916274694261524,
+      "macro_f1": 0.8971920061840887,
+      "scam_recall": 0.932868352223191,
+      "scam_precision": 0.9377738825591586
+    },
+    {
+      "features": "words+chars(3-5)",
+      "model": "Logistic Regression",
+      "accuracy": 0.9111006585136406,
+      "macro_f1": 0.895212462793165,
+      "scam_recall": 0.911944202266783,
+      "scam_precision": 0.9483227561196736
+    }
+  ],
+  "chosen_model": {
+    "features": "words(1-2gram)+chars(3-5)",
+    "classifier": "Logistic Regression",
+    "C": 16.0,
+    "n_features": 30000
+  },
+  "test_3class": {
+    "accuracy": 0.912041392285983,
+    "macro_f1": 0.8881089397739643,
+    "per_class": {
+      "safe": {
+        "precision": 0.9,
+        "recall": 0.9243243243243243,
+        "f1-score": 0.912,
+        "support": 740.0
+      },
+      "spam": {
+        "precision": 0.804,
+        "recall": 0.8375,
+        "f1-score": 0.8204081632653061,
+        "support": 240.0
+      },
+      "scam": {
+        "precision": 0.9444444444444444,
+        "recall": 0.9197207678883071,
+        "f1-score": 0.9319186560565871,
+        "support": 1146.0
+      }
+    },
+    "confusion_matrix": [
+      [
+        684,
+        18,
+        38
+      ],
+      [
+        15,
+        201,
+        24
+      ],
+      [
+        61,
+        31,
+        1054
+      ]
+    ]
+  },
+  "test_binary_harmful_vs_safe": {
+    "accuracy": 0.9379115710253998,
+    "precision": 0.956997084548105,
+    "recall": 0.9473304473304474,
+    "f1": 0.9521392313270486,
+    "roc_auc": 0.9824616824616825
+  },
+  "external_uci_sms": {
+    "n": 5574,
+    "accuracy": 0.9691424470757086,
+    "precision": 0.8410438908659549,
+    "recall": 0.9491298527443106,
+    "f1": 0.8918238993710692,
+    "roc_auc": 0.9925996368597101
+  },
+  "category_model": {
+    "accuracy": 0.8575197889182058,
+    "macro_f1": 0.720425007354124,
+    "weighted_f1": 0.8560021601141035,
+    "n_test": 1137,
+    "categories": [
+      "account",
+      "banking",
+      "business",
+      "charity",
+      "delivery",
+      "government",
+      "impersonation",
+      "investment",
+      "job",
+      "prize",
+      "shopping",
+      "telecom"
+    ]
+  },
+  "top_scam_words": [
+    [
+      "no xnum",
+      12.096
+    ],
+    [
+      "was not",
+      11.313
+    ],
+    [
+      "due to",
+      9.95
+    ],
+    [
+      "pay xcur",
+      8.799
+    ],
+    [
+      "xurl xnum",
+      8.703
+    ],
+    [
+      "xurl to",
+      8.549
+    ],
+    [
+      "your number",
+      8.483
+    ],
+    [
+      "here xurl",
+      8.459
+    ],
+    [
+      "use xurl",
+      8.087
+    ],
+    [
+      "or call",
+      7.975
+    ],
+    [
+      "send xcur",
+      7.837
+    ],
+    [
+      "subject to",
+      7.537
+    ],
+    [
+      "the code",
+      7.511
+    ],
+    [
+      "xurl now",
+      7.509
+    ],
+    [
+      "the payment",
+      7.227
+    ],
+    [
+      "of your",
+      7.212
+    ],
+    [
+      "and ll",
+      7.198
+    ],
+    [
+      "that you",
+      7.183
+    ],
+    [
+      "now xurl",
+      7.151
+    ],
+    [
+      "if it",
+      6.912
+    ],
+    [
+      "you are",
+      6.833
+    ],
+    [
+      "you do",
+      6.528
+    ],
+    [
+      "now at",
+      6.52
+    ],
+    [
+      "xnum call",
+      6.517
+    ],
+    [
+      "do you",
+      6.352
+    ]
+  ],
+  "top_safe_words": [
+    [
+      "xnum xnum",
+      -15.416
+    ],
+    [
+      "you call",
+      -14.121
+    ],
+    [
+      "ending xnum",
+      -12.316
+    ],
+    [
+      "number on",
+      -11.122
+    ],
+    [
+      "in the",
+      -10.979
+    ],
+    [
+      "enter xnum",
+      -10.347
+    ],
+    [
+      "the company",
+      -10.335
+    ],
+    [
+      "of xcur",
+      -9.533
+    ],
+    [
+      "use xnum",
+      -9.439
+    ],
+    [
+      "thanks for",
+      -9.261
+    ],
+    [
+      "xnum has",
+      -9.255
+    ],
+    [
+      "at xurl",
+      -9.127
+    ],
+    [
+      "xnum xurl",
+      -8.821
+    ],
+    [
+      "is out",
+      -8.648
+    ],
+    [
+      "for the",
+      -8.514
+    ],
+    [
+      "here the",
+      -8.498
+    ],
+    [
+      "by xnum",
+      -8.46
+    ],
+    [
+      "xx xnum",
+      -8.103
+    ],
+    [
+      "to send",
+      -8.02
+    ],
+    [
+      "for your",
+      -8.017
+    ],
+    [
+      "is xnum",
+      -7.989
+    ],
+    [
+      "the app",
+      -7.87
+    ],
+    [
+      "open the",
+      -7.723
+    ],
+    [
+      "to verify",
+      -7.529
+    ],
+    [
+      "to confirm",
+      -7.516
+    ]
+  ],
+  "training_seconds": 311.0
+}

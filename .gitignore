@@ -1,0 +1,6 @@
+# datasets are downloaded with ml/download_data.sh
+ml/data/
+__pycache__/
+*.pyc
+deliverables/
+.DS_Store
