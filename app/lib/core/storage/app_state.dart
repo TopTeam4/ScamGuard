@@ -8,6 +8,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import '../analysis/analysis_models.dart';
 import '../analysis/online_checks.dart';
 import '../analysis/scam_analyzer.dart';
+import '../ml/feature_extractor.dart';
 
 class AppState extends ChangeNotifier {
   AppState._(this._prefs, this.analyzer) : online = OnlineChecker(analyzer) {
@@ -25,6 +26,11 @@ class AppState extends ChangeNotifier {
       } catch (_) {
         _history = [];
       }
+      // Older versions stored the same link several times: keep only the newest.
+      final seen = <String>{};
+      final before = _history.length;
+      _history = _history.where((h) => seen.add(historyKey(h.input))).toList();
+      if (_history.length != before) _persist();
     }
   }
 
@@ -97,9 +103,20 @@ class AppState extends ChangeNotifier {
     _prefs.setString(_kHistory, jsonEncode(_history.map((r) => r.toJson()).toList()));
   }
 
+  /// Identity of a scan in the history: the same link (with or without
+  /// https://, www. or a trailing /) or the same message text counts once.
+  String historyKey(String input) {
+    final t = input.trim();
+    if (analyzer.looksLikeUrl(t)) return 'u:${FeatureExtractor.normalizeUrl(t)}';
+    return 'm:${t.replaceAll(RegExp(r'\s+'), ' ').toLowerCase()}';
+  }
+
+  /// Saves a scan. Scanning something already in the history does not add a
+  /// second entry: the old one is replaced and moved to the top.
   void addOrUpdate(AnalysisResult r) {
     if (!_saveHistory) return;
-    _history.removeWhere((h) => h.id == r.id);
+    final key = historyKey(r.input);
+    _history.removeWhere((h) => h.id == r.id || historyKey(h.input) == key);
     _history.insert(0, r);
     if (_history.length > maxHistory) _history = _history.sublist(0, maxHistory);
     _persist();

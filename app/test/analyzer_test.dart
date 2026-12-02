@@ -110,6 +110,21 @@ void main() {
       expect(codes(r), isNot(contains('url_brand_impersonation')));
     });
 
+    test('official PUBG top-up store is trusted, look-alikes are not', () {
+      expect(analyzer.analyze('https://www.midasbuy.com/midasbuy/iq/buy/pubgm').level, RiskLevel.safe);
+      final fake = analyzer.analyze('http://midasbuy-uc-free.top/pubgm/login');
+      expect(fake.level, RiskLevel.dangerous);
+      expect(codes(fake), contains('url_brand_impersonation'));
+    });
+
+    test('AI alone never marks a link suspicious when it predicts benign', () {
+      for (final u in ['https://www.example-bakery.com/', 'https://news.example.org/2026/12/story']) {
+        final r = analyzer.analyze(u);
+        final ai = r.urls.single.aiProbability;
+        if (ai < 0.5 && r.allFindings.every((f) => f.points <= 0)) expect(r.score, lessThan(30), reason: u);
+      }
+    });
+
     test('government domains are trusted', () {
       final r = analyzer.analyze('https://moedu.gov.iq/');
       expect(r.level, RiskLevel.safe);

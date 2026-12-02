@@ -27,6 +27,11 @@ const Set<String> _stopwords = {
   'due', 'here', 'am', 'any', 'may', 'xurl', 'xnum', 'xphone', 'xemail', 'xcur', 'xexcl',
 };
 
+/// Maps an AI probability to a 0-100 risk score so that the AI alone only
+/// reaches "suspicious" (30+) when it actually predicts the harmful class:
+/// p 0.0-0.5 -> 0-29, p 0.5-1.0 -> 30-100.
+double _aiRisk(double p) => p < 0.5 ? p * 58 : 30 + (p - 0.5) * 140;
+
 int _noisyOr(num a, num b) =>
     (100 * (1 - (1 - a.clamp(0, 100) / 100) * (1 - b.clamp(0, 100) / 100))).round();
 
@@ -118,7 +123,7 @@ class ScamAnalyzer {
     final trusted = findings.any((f) => f.code == 'url_trusted_domain');
     final critical = findings.any((f) => f.severity == Severity.critical || f.severity == Severity.high);
 
-    final aiScore = 100 * aiProb;
+    final aiScore = _aiRisk(aiProb);
     final rulePoints = findings.where((f) => f.points > 0).fold<int>(0, (s, f) => s + f.points);
     var score = _noisyOr(aiScore, math.min(rulePoints, 100));
     if (trusted && !critical) {
@@ -186,7 +191,8 @@ class ScamAnalyzer {
     final pSafe = pred.prob('safe');
     var aiScore = 0.0;
     if (pred.isReliable) {
-      aiScore = 100 * pScam + 45 * pSpam;
+      // Harmful probability (spam counts less than scam), calibrated like URLs.
+      aiScore = pSafe >= 0.5 ? (100 * pScam + 45 * pSpam) * 0.58 : 100 * pScam + 45 * pSpam;
       if (pScam >= 0.5) {
         findings.add(Finding(
             code: 'ai_message_scam',

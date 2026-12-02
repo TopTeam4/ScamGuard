@@ -87,6 +87,8 @@ const Set<String> trustedDomains = {
   'coursera.org', 'udemy.com', 'edx.org', 'khanacademy.org',
   'steampowered.com', 'steamcommunity.com', 'epicgames.com', 'roblox.com',
   'playstation.com', 'nintendo.com', 'ea.com',
+  // Official game top-up stores (PUBG Mobile UC, Free Fire diamonds)
+  'midasbuy.com', 'pubg.com', 'pubgmobile.com', 'levelinfinite.com', 'garena.com',
   // Iraq
   'asiacell.com', 'zain.com', 'zaincash.iq', 'korektel.com', 'qi.iq',
   'earthlink.iq',
@@ -139,7 +141,8 @@ const Map<String, List<String>> brandDomains = {
   'westernunion': ['westernunion.com'],
   'steam': ['steampowered.com', 'steamcommunity.com'],
   'roblox': ['roblox.com'],
-  'pubg': ['pubg.com', 'pubgmobile.com'],
+  'pubg': ['pubg.com', 'pubgmobile.com', 'midasbuy.com', 'levelinfinite.com'],
+  'midasbuy': ['midasbuy.com'],
   'freefire': ['ff.garena.com', 'garena.com'],
   'samsung': ['samsung.com'],
   'dropbox': ['dropbox.com'],

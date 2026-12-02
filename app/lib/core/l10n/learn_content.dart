@@ -111,7 +111,7 @@ const List<ScamTip> scamTips = [
   ScamTip(
     icon: Icons.family_restroom,
     color: Color(0xFFD81B60),
-    title: Bi('"Hi mum, this is my new number"', '"ماما هذا رقمي الجديد"'),
+    title: Bi('Impersonation', 'انتحال الشخصية'),
     description: Bi(
       'Someone pretends to be your son, daughter or friend with a new number and urgently needs money.',
       'شخص يدّعي إنه ابنك أو بنتك أو صديقك برقم جديد ويحتاج فلوس بسرعة.',
