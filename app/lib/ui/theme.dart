@@ -52,6 +52,8 @@ ThemeData buildTheme(Brightness brightness) {
     colorScheme: scheme,
     brightness: brightness,
     fontFamily: 'Tajawal',
+    // Kurdish letters (ە, ڤ…) missing from Tajawal come from Noto Sans Arabic.
+    fontFamilyFallback: const ['NotoSansArabic'],
     scaffoldBackgroundColor: isDark ? const Color(0xFF0B1220) : const Color(0xFFF4F6FB),
   );
   return base.copyWith(

@@ -126,6 +126,14 @@ class SettingsScreen extends StatelessWidget {
             child: Text('${s.t('app_name')} • ${s.t('version')} ${ProjectInfo.appVersion}',
                 style: TextStyle(color: Theme.of(context).colorScheme.onSurfaceVariant)),
           ),
+          const SizedBox(height: 4),
+          Center(
+            child: Text(
+              s.t('graduation_project', {'university': ProjectInfo.university.of(s.lang)}),
+              textAlign: TextAlign.center,
+              style: TextStyle(color: Theme.of(context).colorScheme.onSurfaceVariant, fontSize: 12.5),
+            ),
+          ),
         ],
       ),
     );

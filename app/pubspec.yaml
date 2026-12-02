@@ -43,6 +43,9 @@ flutter:
           weight: 700
         - asset: assets/fonts/Tajawal-ExtraBold.ttf
           weight: 800
+    - family: NotoSansArabic
+      fonts:
+        - asset: assets/fonts/NotoSansArabic-SemiBold.ttf
 
 flutter_launcher_icons:
   android: true

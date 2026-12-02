@@ -14,6 +14,20 @@ comes with a 0-100 risk score, the scam type, and a list of human-readable reaso
 | 🌐 Languages | Arabic (RTL) and English, light & dark themes |
 | 🔒 Privacy | Works offline; messages never leave the device |
 
+## 🎓 Graduation project
+
+**Al-Kitab University** — Engineering Technical College — Department of Cybersecurity and Cloud Computing · 2026–2027
+**جامعة الكتاب** — الكلية التقنية الهندسية — قسم هندسة تقنيات الأمن السيبراني والحوسبة السحابية
+
+| Students — الطلاب | |
+|---|---|
+| Diyari Jamal Qader | دياري جمال قادر |
+| Ako Kamal Saeed | اكو كمال سعيد |
+| Aland Hussien Jalal | ئەلەند حسين جلال |
+| Davyar Abdulkhaleq Rafiq | داڤيار عبدالخالق رفيق |
+
+**Supervisor — المشرف:** Dr. Dana Rasul — د. دانا رسول
+
 ---
 
 ## ✨ Features
@@ -146,4 +160,4 @@ See **[docs/INSTALL_AR.md](docs/INSTALL_AR.md)** for installing on Android and i
 - Phishing & Benign URLs — Mitake/PhishingURLsANDBenignURLs (CC-BY-SA-4.0).
 - Web page phishing detection — Hannousse & Yahiouche, 2021 (pirocheto/phishing-url, CC-BY-4.0).
 - PhiUSIIL Phishing URL Dataset — Prasad & Chandra, UCI 2024.
-- Font: Tajawal (SIL Open Font License).
+- Fonts: Tajawal and Noto Sans Arabic (SIL Open Font License).

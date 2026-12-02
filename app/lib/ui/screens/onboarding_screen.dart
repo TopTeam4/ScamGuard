@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../../config/project_info.dart';
 import '../../core/l10n/strings.dart';
 import '../../core/storage/app_state.dart';
 import '../theme.dart';
@@ -89,6 +90,10 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                         if (i == 0) ...[
                           Text(s.t('app_name'),
                               style: const TextStyle(color: AppColors.accent, fontWeight: FontWeight.w800, fontSize: 16)),
+                          const SizedBox(height: 4),
+                          Text(s.t('graduation_project', {'university': ProjectInfo.university.of(s.lang)}),
+                              textAlign: TextAlign.center,
+                              style: const TextStyle(color: Colors.white54, fontSize: 13)),
                           const SizedBox(height: 8),
                         ],
                         Text(s.t(title),

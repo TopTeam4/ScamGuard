@@ -472,7 +472,11 @@ const Map<String, Map<String, String>> _strings = {
   'm_test_external': {'en': 'External dataset (never trained on)', 'ar': 'بيانات خارجية (ما تدرّب عليها)'},
   'm_features': {'en': 'Features', 'ar': 'الخصائص'},
   'datasets_credit': {'en': 'Datasets & credits', 'ar': 'مصادر البيانات'},
-  'team': {'en': 'Graduation project team', 'ar': 'فريق مشروع التخرج'},
+  'team': {'en': 'Graduation project', 'ar': 'مشروع التخرج'},
+  'students': {'en': 'Students', 'ar': 'الطلاب'},
+  'supervisor': {'en': 'Supervisor', 'ar': 'المشرف'},
+  'academic_year': {'en': 'Academic year', 'ar': 'السنة الدراسية'},
+  'graduation_project': {'en': 'Graduation project — {university}', 'ar': 'مشروع تخرج — {university}'},
 
   // ----------------------------------------------------------- onboarding
   'ob1_t': {'en': 'Detect scams instantly', 'ar': 'اكشف الاحتيال فوراً'},

@@ -42,6 +42,8 @@ class AboutScreen extends StatelessWidget {
               ],
             ),
           ),
+          SectionTitle(s.t('team'), icon: Icons.school_rounded),
+          const _TeamCard(),
           SectionTitle(s.t('how_it_works'), icon: Icons.account_tree_rounded),
           AppCard(
             child: Column(
@@ -90,22 +92,6 @@ class AboutScreen extends StatelessWidget {
               '• PhiUSIIL Phishing URL dataset — Prasad & Chandra, UCI 2024',
               textDirection: TextDirection.ltr,
               style: TextStyle(height: 1.6, fontSize: 13),
-            ),
-          ),
-          SectionTitle(s.t('team'), icon: Icons.groups_rounded),
-          AppCard(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                for (final name in ProjectInfo.team)
-                  Padding(
-                    padding: const EdgeInsets.symmetric(vertical: 3),
-                    child: Row(children: [const Icon(Icons.person_rounded, size: 18), const SizedBox(width: 8), Text(name)]),
-                  ),
-                const Divider(),
-                Text('${ProjectInfo.supervisor}\n${ProjectInfo.department}\n${ProjectInfo.university} — ${ProjectInfo.year}',
-                    style: const TextStyle(height: 1.5)),
-              ],
             ),
           ),
         ],
@@ -183,6 +169,84 @@ class _MetricChip extends StatelessWidget {
         children: [
           Text(v, style: TextStyle(fontWeight: FontWeight.w800, fontSize: 16, color: Theme.of(context).colorScheme.primary)),
           Text(label, style: const TextStyle(fontSize: 11.5), maxLines: 1, overflow: TextOverflow.ellipsis),
+        ],
+      ),
+    );
+  }
+}
+
+class _TeamCard extends StatelessWidget {
+  const _TeamCard();
+
+  @override
+  Widget build(BuildContext context) {
+    final s = S.of(context);
+    final lang = s.lang;
+    // Noto Sans Arabic covers the Kurdish letters used in some names (ە, ڤ).
+    final nameStyle = TextStyle(
+      fontFamily: lang == 'ar' ? 'NotoSansArabic' : null,
+      fontWeight: FontWeight.w700,
+      fontSize: 15,
+    );
+    final muted = TextStyle(color: Theme.of(context).colorScheme.onSurfaceVariant, height: 1.45);
+    return AppCard(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Container(
+                padding: const EdgeInsets.all(10),
+                decoration: BoxDecoration(
+                  color: Theme.of(context).colorScheme.primary.withValues(alpha: 0.1),
+                  borderRadius: BorderRadius.circular(14),
+                ),
+                child: Icon(Icons.account_balance_rounded, color: Theme.of(context).colorScheme.primary),
+              ),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(ProjectInfo.university.of(lang),
+                        style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 17)),
+                    Text(ProjectInfo.college.of(lang), style: muted),
+                  ],
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 8),
+          Text(ProjectInfo.department.of(lang), style: muted),
+          Text('${s.t('academic_year')}: ${ProjectInfo.year}', style: muted),
+          const Divider(height: 24),
+          Text(s.t('students'), style: const TextStyle(fontWeight: FontWeight.w800)),
+          const SizedBox(height: 6),
+          for (var i = 0; i < ProjectInfo.team.length; i++)
+            Padding(
+              padding: const EdgeInsets.symmetric(vertical: 4),
+              child: Row(
+                children: [
+                  CircleAvatar(
+                    radius: 13,
+                    backgroundColor: Theme.of(context).colorScheme.primary.withValues(alpha: 0.12),
+                    child: Text('${i + 1}',
+                        style: TextStyle(fontSize: 12, fontWeight: FontWeight.w800, color: Theme.of(context).colorScheme.primary)),
+                  ),
+                  const SizedBox(width: 10),
+                  Expanded(child: Text(ProjectInfo.team[i].of(lang), style: nameStyle)),
+                ],
+              ),
+            ),
+          const Divider(height: 24),
+          Row(
+            children: [
+              Icon(Icons.workspace_premium_rounded, color: Theme.of(context).colorScheme.primary),
+              const SizedBox(width: 10),
+              Text('${s.t('supervisor')}: ', style: const TextStyle(fontWeight: FontWeight.w800)),
+              Expanded(child: Text(ProjectInfo.supervisor.of(lang), style: nameStyle)),
+            ],
+          ),
         ],
       ),
     );
